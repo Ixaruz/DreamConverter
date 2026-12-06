@@ -83,7 +83,11 @@ namespace revision_checker{
     };
 
     inline static file_header_info get_revision_info_by_save_revision(int revision) {
-        return revision_info[revision - 10]; // -10 for the commented out versions
+        int const index = revision - 10; // -10 for the commented out versions
+        if (index >= 0 && static_cast<std::size_t>(index) < revision_info.size()) {
+            return revision_info[static_cast<std::size_t>(index)];
+        }
+        return file_header_info { 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0, 0xFFFF };
     }
 
     static std::vector<save_file_sizes*> size_info = std::vector<save_file_sizes*>
